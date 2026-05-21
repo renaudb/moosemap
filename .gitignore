@@ -1,0 +1,39 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# QGIS projects
+*.qgs
+*.qgz
+*.qmp
+*.qpt
+*.qptz
+*.qptz
+
+# PDF files
+*.pdf
+*.PDF
+
+# TIFF files
+*.tiff
+*.TIFF
+
+# KML files
+*.kml
+*.KML
+*.kmz
+*.KMZ
+
+# Backup files
+*~
+
+# Zip files
+*.zip
+*.ZIP
