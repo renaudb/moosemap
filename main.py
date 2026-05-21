@@ -1,4 +1,4 @@
-"""Fishmap entry points. PyQGIS must be importable (QGIS install / conda env)."""
+"""Moosemap entry points. PyQGIS must be importable (QGIS install / conda env)."""
 
 from __future__ import annotations
 
