@@ -4,10 +4,14 @@ A simple script to generate a GQIS project with SEPAQ moose hunting maps.
 
 Usage
 -----
-Run script:
+Create a QGIS project:
 
-    make run RESERVE=<reserve> SECTOR=<sector>
+    ./moosemap project <reserve> <sector> --output-folder=<output>
+
+Create an MBTiles file:
+
+    ./moosemap mbtiles <reserve> <sector> --output-folder=<output>
 
 Open project:
 
-    open moosemap_<reserve>_<sector>.qgs
+    open <output>/moosemap_<reserve>_<sector>.qgs
