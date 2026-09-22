@@ -444,6 +444,8 @@ def _build_mbtiles(
     reserve: ReserveCode,
     sector: str,
     output_folder: Path,
+    min_zoom: int = 8,
+    max_zoom: int = 17,
 ) -> None:
     _init_qgis()
     _ensure_processing()
@@ -460,8 +462,8 @@ def _build_mbtiles(
 
     parameters: dict[str, Any] = {
         "EXTENT": _mbtiles_extent(project),
-        "ZOOM_MIN": 12,
-        "ZOOM_MAX": 18,
+        "ZOOM_MIN": min_zoom,
+        "ZOOM_MAX": max_zoom,
         "DPI": 96,
         "BACKGROUND_COLOR": "rgba(0, 0, 0, 0)",
         "TILE_FORMAT": 0,
@@ -517,9 +519,17 @@ def project(reserve: ReserveCode, sector: str, output_folder: Path) -> None:
 @click.argument("reserve", type=click.Choice(ReserveCode))
 @click.argument("sector")
 @click.option("--output-folder", type=click.Path(path_type=Path), default=Path.cwd())
-def mbtiles(reserve: ReserveCode, sector: str, output_folder: Path) -> None:
+@click.option("--min-zoom", type=int, default=8, show_default=True)
+@click.option("--max-zoom", type=int, default=17, show_default=True)
+def mbtiles(
+    reserve: ReserveCode,
+    sector: str,
+    output_folder: Path,
+    min_zoom: int,
+    max_zoom: int,
+) -> None:
     """Create an MBTiles file."""
-    _build_mbtiles(reserve, sector, output_folder)
+    _build_mbtiles(reserve, sector, output_folder, min_zoom, max_zoom)
 
 
 if __name__ == "__main__":
